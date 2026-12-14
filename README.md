@@ -73,7 +73,7 @@ Rozhodovací strom pro školy **„Kam se obracet a kdy“** — kam se obrátit
 |---|---|
 | `index.html` | Devět otázek seřazených od nejnaléhavějších situací; odpovídáním Ano/Ne se zvýrazní doporučený postup a u odpovědi Ano je vidět instituce a kontakt. Dole poznámka k oznamovací povinnosti (§ 31 školského zákona) |
 
-Jeden soubor bez závislostí kromě Google Fonts; logo je vložené jako data URI. Vzhled AI dětem jako ostatní stránky (červený topbar a hero, Space Grotesk a Darker Grotesque), jen světlý motiv. Naléhavost ukazuje barevný pruh u kontaktu: `--red-dark` volejte hned, `--amber` řešte bez odkladu, `--green` podpora a konzultace.
+Jeden soubor bez závislostí kromě Google Fonts; logo je vložené jako data URI. Vzhled AI dětem jako ostatní stránky (červený topbar a hero, Space Grotesk a Darker Grotesque), jen světlý motiv. Každá otázka je jedna karta: vlevo otázka, vpravo kontakt na podkladu v barvě naléhavosti — `--red-dark` volejte hned, `--amber` řešte bez odkladu, `--sky-dark` podpora a konzultace.
 
 ### `lektori-sk/`
 
