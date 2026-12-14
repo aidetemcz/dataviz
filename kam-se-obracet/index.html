@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kam se obracet a kdy</title>
+<meta name="claude:search" content="Rozhodovací strom pro školy: kam se obrátit, když žák budí obavy. Devět otázek seřazených od nejnaléhavějších situací, u každé odpovědi Ano je vidět instituce a kontakt. Celý strom je vidět najednou, odpovídáním Ano a Ne se zvýrazní doporučený postup. Krizový rozcestník, triáž, postup při ohrožení.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plán: svislá osa otázek vlevo, větev Ano s kontaktem vpravo; barva pruhu říká naléhavost. */
+:root{--bg:#f4f6fa;--surface:#ffffff;--ink:#17212f;--muted:#586377;--line:#cfd7e3;--accent:#2457c5;--crit:#c22f2a;--warn:#b0650a;--calm:#23755a;--display:"Lexend",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11161f;--surface:#1a212d;--ink:#e8edf5;--muted:#a2adbf;--line:#344052;--accent:#8fb0ff;--crit:#ff8a84;--warn:#f0b35a;--calm:#6fd0ad}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11161f;--surface:#1a212d;--ink:#e8edf5;--muted:#a2adbf;--line:#344052;--accent:#8fb0ff;--crit:#ff8a84;--warn:#f0b35a;--calm:#6fd0ad}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--body)}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 48px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+a{color:var(--accent)}
+button{font:600 15px/1 var(--body);cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.head h1{font-size:30px;font-weight:600;letter-spacing:-.01em}
+.head p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.reset{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.status{margin:14px 0 18px;padding:10px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+<header class="head">
+  <div>
+    <h1>Kam se obracet a kdy</h1>
+    <p>Odpovídejte shora. Otázky jdou od nejnaléhavějších situací. První odpověď Ano ukáže, kam se obrátit.</p>
+  </div>
+  <button class="reset" id="reset" type="button">Začít znovu</button>
+</header>
+<p class="status" id="status" aria-live="polite">Začněte otázkou 1.</p>
+<ul class="legend" aria-label="Význam barev">
+  <li><i style="background:var(--crit)"></i>volejte hned</li>
+  <li><i style="background:var(--warn)"></i>řešte bez odkladu</li>
+  <li><i style="background:var(--calm)"></i>podpora a konzultace</li>
+</ul>
+
+<style>
+.tree{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.node{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:stretch;transition:opacity .2s}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-content:start}
+.num{grid-row:span 2;font:600 15px/28px var(--display);width:28px;height:28px;text-align:center;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.q p{margin:0;font-weight:600}
+.btns{display:flex;gap:8px;margin-top:6px}
+.btns button{border-radius:8px;padding:9px 16px;border:1px solid var(--accent);background:var(--surface);color:var(--accent)}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.yes{display:flex;align-items:center;justify-content:center;color:var(--muted);font:600 13px/1 var(--body);position:relative}
+.yes::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--line)}
+.yes span{position:relative;background:var(--bg);padding:2px 5px}
+.res{display:grid;gap:8px;align-content:start}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--calm);border-radius:10px;padding:11px 14px}
+.crit .card{border-left-color:var(--crit)}
+.warn .card{border-left-color:var(--warn)}
+.card h2{font-size:17px;font-weight:600}
+.card p{margin:3px 0 0;color:var(--muted)}
+.card .tag{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 2px}
+.card .big{font:600 22px/1.2 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.card .big a{color:inherit;text-decoration-thickness:1px}
+.down{margin:0 0 0 27px;color:var(--muted);font:600 13px/1 var(--body);border-left:2px solid var(--line);padding:2px 0 2px 10px}
+.node.current .q{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.node.dim{opacity:.4}
+.node.hit .card{box-shadow:0 0 0 2px var(--ink)}
+.end .q{border-style:dashed}
+@media (max-width:720px){.node{grid-template-columns:minmax(0,1fr)}.yes{justify-content:flex-start;padding:6px 0 6px 27px}.yes::before{left:27px;right:auto;top:0;bottom:0;border-top:0;border-left:2px solid var(--line)}.yes span{margin-left:8px}}
+</style>
+<ol class="tree" id="tree">
+
+  <li class="node crit" data-q data-name="Policie ČR, 158 (případně 112)">
+    <div class="q"><span class="num">1</span><p>Je tu konkrétní výhrůžka, zbraň, příprava útoku nebo probíhající násilí?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res"><div class="card"><h2>Policie ČR</h2><p class="big"><a href="tel:158">158</a> <span style="font-size:16px;color:var(--muted)">(příp. <a href="tel:112">112</a>)</span></p></div></div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node crit" data-q data-name="Zdravotnická záchranná služba, 155">
+    <div class="q"><span class="num">2</span><p>Došlo k pokusu o sebevraždu nebo je někdo v bezprostředním ohrožení života?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res"><div class="card"><h2>Zdravotnická záchranná služba</h2><p class="big"><a href="tel:155">155</a></p></div></div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node warn" data-q data-name="školní poradenské pracoviště a PPP, Linka bezpečí 116 111, Rodičovská linka 606 021 021">
+    <div class="q"><span class="num">3</span><p>Má žák myšlenky na sebevraždu nebo se sebepoškozuje?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res"><div class="card"><h2>Školní poradenské pracoviště, PPP</h2>
+      <p>Linka bezpečí <strong><a href="tel:116111">116 111</a></strong></p>
+      <p>Rodičovská linka <strong><a href="tel:606021021">606 021 021</a></strong> (i pro pedagogy)</p></div></div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node warn" data-q data-name="konzultace s policisty k násilné radikalizaci, nkbt.info@pcr.cz">
+    <div class="q"><span class="num">4</span><p>Máte podezření na násilnou radikalizaci žáka?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res"><div class="card"><h2>Konzultace s policisty k násilné radikalizaci</h2><p class="big" style="font-size:18px"><a href="mailto:nkbt.info@pcr.cz">nkbt.info@pcr.cz</a></p></div></div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node warn" data-q data-name="konzultace s Policií ČR: v Praze krpa.radikalizace@pcr.cz, v regionech linka 800 255 255">
+    <div class="q"><span class="num">5</span><p>Vidíte znepokojivé projevy a kontext, ale bezprostřední hrozba to není?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res">
+      <div class="card"><p class="tag">Praha</p><h2>Konzultace radikalizace PČR (KŘP hl. m. Prahy)</h2><p class="big" style="font-size:18px"><a href="mailto:krpa.radikalizace@pcr.cz">krpa.radikalizace@pcr.cz</a></p></div>
+      <div class="card"><p class="tag">Regiony</p><h2>Konzultační linka PČR pro měkké cíle</h2><p><strong class="big"><a href="tel:800255255">800 255 255</a></strong><br>spojí s krajským koordinátorem</p></div>
+    </div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node warn" data-q data-name="OSPOD na obecním úřadě obce s rozšířenou působností podle bydliště dítěte">
+    <div class="q"><span class="num">6</span><p>Je dítě ohrožené nebo je potřeba zapojit další instituce?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res"><div class="card"><h2>OSPOD</h2><p>obecní úřad obce s rozšířenou působností podle bydliště dítěte</p></div></div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node" data-q data-name="středisko výchovné péče a tým duševního zdraví při SVP">
+    <div class="q"><span class="num">7</span><p>Jde o problémy chování a potřebujete podporu žáka, rodiny a třídy?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res"><div class="card"><h2>Středisko výchovné péče, tým duševního zdraví při SVP</h2><p>mapa SVP na msmt.gov.cz</p></div></div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node" data-q data-name="pedagogicko-psychologická poradna">
+    <div class="q"><span class="num">8</span><p>Potřebujete odbornou pomoc mimo školu pro práci se žákem a třídou?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res"><div class="card"><h2>Pedagogicko-psychologická poradna</h2><p>metodik prevence v PPP, psycholog</p></div></div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node" data-q data-name="školní poradenské pracoviště">
+    <div class="q"><span class="num">9</span><p>Potřebujete se poradit, jak se žákem dál pracovat?</p>
+      <div class="btns"><button type="button" data-a="yes" aria-pressed="false">Ano</button><button type="button" data-a="no" aria-pressed="false">Ne</button></div></div>
+    <div class="yes"><span>Ano</span></div>
+    <div class="res"><div class="card"><h2>Školní poradenské pracoviště</h2><p>výchovný poradce, metodik prevence, školní psycholog (má-li ho škola)</p></div></div>
+  </li>
+  <li class="down" aria-hidden="true">Ne</li>
+
+  <li class="node end" id="end" data-name="koordinační tým školy">
+    <div class="q"><span class="num">→</span><p>Žák budí obavy: sdílejte, co jste viděli, a rozhodněte o dalším postupu.</p></div>
+    <div class="yes"><span>Kam</span></div>
+    <div class="res"><div class="card"><h2>Koordinační tým školy</h2><p>vedení + pověřená osoba</p></div></div>
+  </li>
+</ol>
+
+<style>
+.note{margin-top:22px;padding:14px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line);max-width:78ch}
+.note h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.note p{margin:0;color:var(--muted)}
+</style>
+<section class="note">
+  <h2>Oznamovací povinnost</h2>
+  <p>Zvláště hrubé opakované slovní a úmyslné fyzické útoky žáka vůči zaměstnancům školy nebo ostatním žákům oznamuje ředitel státnímu zastupitelství, u nezletilého žáka i OSPOD, a to do následujícího pracovního dne poté, co se o nich dozvěděl (§ 31 odst. 3 a 5 školského zákona).</p>
+</section>
+
+</div>
+<script>
+(function(){
+  var nodes=[].slice.call(document.querySelectorAll('.node[data-q]'));
+  var end=document.getElementById('end');
+  var status=document.getElementById('status');
+  var cur=0, hit=null;
+  function render(){
+    nodes.forEach(function(n,i){
+      var answeredNo = hit===null ? i<cur : i<hit;
+      n.classList.toggle('current', hit===null && i===cur);
+      n.classList.toggle('hit', hit===i);
+      n.classList.toggle('dim', hit===null ? i<cur : i!==hit);
+      var b=n.querySelectorAll('button');
+      b[0].setAttribute('aria-pressed', hit===i ? 'true':'false');
+      b[1].setAttribute('aria-pressed', answeredNo ? 'true':'false');
+    });
+    var atEnd = hit===null && cur>=nodes.length;
+    end.classList.toggle('hit', atEnd);
+    end.classList.toggle('current', atEnd);
+    end.classList.toggle('dim', hit!==null);
+    if(hit!==null){ status.textContent='Kam se obrátit: '+nodes[hit].getAttribute('data-name')+'.'; }
+    else if(atEnd){ status.textContent='Kam se obrátit: '+end.getAttribute('data-name')+' (vedení + pověřená osoba).'; }
+    else if(cur===0){ status.textContent='Začněte otázkou 1.'; }
+    else { status.textContent='Pokračujte otázkou '+(cur+1)+' z '+nodes.length+'.'; }
+  }
+  document.getElementById('tree').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-a]'); if(!btn) return;
+    var i=nodes.indexOf(btn.closest('.node'));
+    if(btn.getAttribute('data-a')==='yes'){ hit=i; cur=i; }
+    else { hit=null; cur=i+1; }
+    render();
+  });
+  document.getElementById('reset').addEventListener('click',function(){ cur=0; hit=null; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

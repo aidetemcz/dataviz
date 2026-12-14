@@ -65,6 +65,16 @@ Stejná kostra jako `vecerni-skola/` (CSS, ovládání klávesami, adresy slidů
 
 Divergentní škála `#2E6DA4 · #80A4CA · #CFD7DB · #E98585 · #B83A3A` prošla validátorem ze skillu `dataviz` (sousední páry ΔE ≥ 15 i pro barvoslepost); světlé odstíny mají v grafu vždy číslo a k dispozici je tabulka dat.
 
+### `kam-se-obracet/`
+
+Rozhodovací strom pro školy **„Kam se obracet a kdy“** — kam se obrátit, když žák budí obavy.
+
+| Soubor | Obsah |
+|---|---|
+| `index.html` | Devět otázek seřazených od nejnaléhavějších situací; odpovídáním Ano/Ne se zvýrazní doporučený postup a u odpovědi Ano je vidět instituce a kontakt. Dole poznámka k oznamovací povinnosti (§ 31 školského zákona) |
+
+Jeden soubor bez závislostí kromě Google Fonts, světlý i tmavý motiv podle systému. Vlastní vzhled (Lexend, Source Sans 3), ne sdílený design systém ostatních stránek.
+
 ### `lektori-sk/`
 
 | Soubor | Obsah |
