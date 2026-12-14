@@ -62,48 +62,49 @@
   .topbar-logo span { opacity: 0.75; font-weight: 400; font-size: 14px; }
 
   /* ---- HERO ---- */
-  .hero { background: var(--red); padding: 48px 24px 64px; position: relative; overflow: hidden; }
+  .hero { background: var(--red); padding: 56px 24px 80px; position: relative; overflow: hidden; }
   .hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 340px; height: 340px; background: rgba(255,255,255,0.06); border-radius: 50%; }
   .hero::before { content: ""; position: absolute; right: 80px; bottom: -80px; width: 220px; height: 220px; background: rgba(255,255,255,0.04); border-radius: 50%; }
   .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 100px; padding: 5px 16px; font-family: "Space Grotesk", sans-serif; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 20px; }
-  .hero h1 { font-size: var(--fs-xl); font-weight: 700; color: white; line-height: 1.1; letter-spacing: -0.02em; max-width: 720px; margin-bottom: 14px; }
-  .hero-desc { font-size: 22px; color: rgba(255,255,255,0.88); max-width: 560px; line-height: 1.1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 100px; padding: 5px 16px; font-family: "Space Grotesk", sans-serif; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 24px; }
+  .hero h1 { font-size: var(--fs-xl); font-weight: 700; color: white; line-height: 1.1; letter-spacing: -0.02em; max-width: 720px; margin-bottom: 24px; }
+  .hero-desc { font-size: 22px; color: rgba(255,255,255,0.9); max-width: 640px; line-height: 1.2; }
+  .hero-desc + .hero-desc { margin-top: 16px; }
 
   /* ---- MAIN ---- */
-  .main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .status { flex: 1 1 320px; padding: 12px 16px; border-radius: 12px; background: var(--white); border: 2px solid var(--border); font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; }
-  .reset { background: var(--white); color: var(--text); border: 2px solid var(--border); border-radius: 100px; padding: 11px 20px; font-size: 15px; }
-  .reset:hover { border-color: var(--sky); }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 20px; list-style: none; color: var(--text-soft); font-size: 19px; }
+  .main { max-width: 1100px; margin: 0 auto; padding: 48px 24px 96px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bottom { margin-top: 40px; display: flex; justify-content: center; }
+  .reset { background: var(--white); color: var(--text); border: 2px solid var(--sky); border-radius: 100px; padding: 13px 28px; font-size: 16px; }
+  .reset:hover { background: var(--sky-bg); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 32px; list-style: none; color: var(--text-soft); font-size: 19px; }
   .legend li { display: flex; align-items: center; gap: 8px; }
   .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
 
   /* ---- STROM ---- */
-  .tree { list-style: none; display: grid; gap: 10px; }
+  .tree { list-style: none; display: grid; gap: 16px; }
   .node { display: grid; grid-template-columns: minmax(0,1fr) 60px minmax(0,1fr); align-items: stretch; transition: opacity .2s; }
-  .q { background: var(--white); border: 2px solid var(--border); border-radius: 16px; padding: 16px 18px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 14px; align-content: start; }
+  .q { background: var(--white); border: 2px solid var(--border); border-radius: 16px; padding: 20px 22px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 16px; align-content: start; }
   .num { grid-row: span 2; font: 700 16px/32px "Space Grotesk", sans-serif; width: 34px; height: 34px; text-align: center; border-radius: 50%; background: var(--sky-bg); border: 2px solid var(--sky); color: var(--sky-dark); font-variant-numeric: tabular-nums; }
   .q p { font-weight: 700; font-size: 21px; line-height: 1.12; }
-  .btns { display: flex; gap: 8px; margin-top: 8px; }
+  .btns { display: flex; gap: 10px; margin-top: 12px; }
   .btns button { border-radius: 100px; padding: 9px 22px; font-size: 15px; border: 2px solid var(--red); background: var(--white); color: var(--red-dark); }
   .btns button:hover { background: var(--red-light); }
   .btns button[aria-pressed="true"] { background: var(--red); color: var(--white); }
   .yes { display: flex; align-items: center; justify-content: center; color: var(--text-soft); font: 600 14px/1 "Space Grotesk", sans-serif; position: relative; }
   .yes::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--sky); }
   .yes span { position: relative; background: var(--bg); padding: 2px 6px; }
-  .res { display: grid; gap: 8px; align-content: start; }
-  .card { background: var(--white); border: 2px solid var(--border); border-left: 6px solid var(--calm); border-radius: 16px; padding: 14px 18px; }
+  .res { display: grid; gap: 12px; align-content: start; }
+  .card { background: var(--white); border: 2px solid var(--border); border-left: 6px solid var(--calm); border-radius: 16px; padding: 18px 22px; }
   .crit .card { border-left-color: var(--crit); }
   .warn .card { border-left-color: var(--warn); }
   .card h2 { font-size: 18px; font-weight: 700; line-height: 1.2; }
-  .card p { margin-top: 4px; color: var(--text-soft); line-height: 1.12; }
-  .card .tag { font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 4px; color: var(--sky-text); }
+  .card p { margin-top: 6px; color: var(--text-soft); line-height: 1.12; }
+  .card .tag { font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; color: var(--sky-text); }
   .card .big { font: 700 26px/1.15 "Space Grotesk", sans-serif; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .card .big a { color: inherit; text-decoration-thickness: 2px; text-decoration-color: var(--sky); }
   .card .big span { font-family: "Darker Grotesque", sans-serif; }
-  .down { margin-left: 33px; color: var(--text-soft); font: 600 14px/1 "Space Grotesk", sans-serif; border-left: 2px solid var(--sky); padding: 3px 0 3px 12px; }
+  .down { margin-left: 33px; color: var(--text-soft); font: 600 14px/1 "Space Grotesk", sans-serif; border-left: 2px solid var(--sky); padding: 6px 0 6px 12px; }
   .node.current .q { border-color: var(--red); box-shadow: 0 0 0 2px var(--red); }
   .node.dim { opacity: .4; }
   .node.hit .card { box-shadow: 0 0 0 3px var(--text); }
@@ -113,13 +114,13 @@
     .yes { justify-content: flex-start; padding: 6px 0 6px 33px; }
     .yes::before { left: 33px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--sky); }
     .yes span { margin-left: 10px; }
-    .hero { padding: 36px 20px 48px; }
-    .main { padding: 24px 16px 64px; }
+    .hero { padding: 40px 20px 56px; }
+    .main { padding: 32px 16px 72px; }
   }
 
   /* ---- POZNÁMKA ---- */
-  .note { margin-top: 28px; padding: 20px 24px; border-radius: 16px; background: var(--amber-bg); border: 2px solid #f6dcbd; max-width: 820px; }
-  .note h2 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .note { margin-top: 48px; padding: 24px 28px; border-radius: 16px; background: var(--amber-bg); border: 2px solid #f6dcbd; max-width: 820px; }
+  .note h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
   .note p { color: var(--text); line-height: 1.15; }
 </style>
 </head>
@@ -138,15 +139,13 @@
   <div class="hero-inner">
     <div class="hero-eyebrow">Rozcestník pro školy</div>
     <h1>Kam se obracet a kdy</h1>
-    <p class="hero-desc">Odpovídejte shora. Otázky jdou od nejnaléhavějších situací. První odpověď Ano ukáže, kam se obrátit.</p>
+    <p class="hero-desc">Když vás chování žáka znepokojí, nemusí být hned jasné, na koho se obrátit. Tenhle rozcestník vám pomůže rozhodnout. Je pro učitele a učitelky, metodiky prevence i vedení školy.</p>
+    <p class="hero-desc">Odpovídejte na otázky shora dolů. Jsou seřazené od nejnaléhavějších situací. U&nbsp;první odpovědi Ano uvidíte, kam se obrátit, i s kontaktem. Když odpovíte Ne na všechny, sdílejte své obavy s koordinačním týmem školy.</p>
   </div>
 </header>
 
 <main class="main">
-<div class="toolbar">
-  <p class="status" id="status" aria-live="polite">Začněte otázkou 1.</p>
-  <button class="reset" id="reset" type="button">Začít znovu</button>
-</div>
+<p class="sr-only" id="status" aria-live="polite"></p>
 <ul class="legend" aria-label="Význam barev">
   <li><i style="background:var(--crit)"></i>volejte hned</li>
   <li><i style="background:var(--warn)"></i>řešte bez odkladu</li>
@@ -239,6 +238,8 @@
   </li>
 </ol>
 
+<div class="bottom"><button class="reset" id="reset" type="button">Začít znovu</button></div>
+
 <section class="note">
   <h2>Oznamovací povinnost</h2>
   <p>Zvláště hrubé opakované slovní a úmyslné fyzické útoky žáka vůči zaměstnancům školy nebo ostatním žákům oznamuje ředitel státnímu zastupitelství, u nezletilého žáka i OSPOD, a to do následujícího pracovního dne poté, co se o nich dozvěděl (§ 31 odst. 3 a 5 školského zákona).</p>
@@ -267,7 +268,7 @@
     end.classList.toggle('dim', hit!==null);
     if(hit!==null){ status.textContent='Kam se obrátit: '+nodes[hit].getAttribute('data-name')+'.'; }
     else if(atEnd){ status.textContent='Kam se obrátit: '+end.getAttribute('data-name')+' (vedení + pověřená osoba).'; }
-    else if(cur===0){ status.textContent='Začněte otázkou 1.'; }
+    else if(cur===0){ status.textContent=''; }
     else { status.textContent='Pokračujte otázkou '+(cur+1)+' z '+nodes.length+'.'; }
   }
   document.getElementById('tree').addEventListener('click',function(e){
