@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model 3N — tři pilíře radikalizace</title>
+<style>
+  :root{
+    --ink:#111111;
+    --muted:#6b6b6b;
+    --line:#111111;
+    --bg:#ffffff;
+    --panel:#f6f6f4;
+    --accent:#111111;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 24px 64px;}
+  header{text-align:center;margin-bottom:8px;}
+  h1{font-size:1.7rem;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px;}
+  .sub{color:var(--muted);font-size:0.98rem;line-height:1.5;margin:0 auto;max-width:560px;}
+  .diagram{display:flex;justify-content:center;margin:24px 0 8px;}
+  svg{width:100%;max-width:520px;height:auto;display:block;user-select:none;}
+  /* triangle */
+  .tri{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;}
+  .node,.center{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;}
+  .node:focus,.node:focus-visible,.center:focus,.center:focus-visible{outline:none;}
+  .node circle{fill:var(--bg);stroke:var(--line);stroke-width:2.5;
+    transition:fill .18s ease,transform .18s ease;}
+  .node text{font-weight:700;font-size:18px;fill:var(--ink);
+    text-anchor:middle;dominant-baseline:middle;pointer-events:none;}
+  .node .cz{font-weight:400;font-size:12.5px;fill:var(--muted);}
+  .node:hover circle{fill:#efefec;}
+  .node.active circle{fill:var(--ink);}
+  .node.active text{fill:#ffffff;}
+  .node.active .cz{fill:#d6d6d6;}
+  .center text{text-anchor:middle;font-size:15px;fill:var(--muted);}
+  .center:hover text{fill:var(--ink);}
+  .hint{text-align:center;color:var(--muted);font-size:0.85rem;margin:2px 0 20px;}
+  /* panel */
+  .panel{background:var(--panel);border:1px solid #e4e4e0;border-radius:14px;
+    padding:26px 28px;min-height:96px;
+    opacity:0;transform:translateY(6px);transition:opacity .22s ease,transform .22s ease;}
+  .panel.show{opacity:1;transform:none;}
+  .panel h2{margin:0 0 4px;font-size:1.2rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .panel h2 .tag{font-size:0.8rem;font-weight:500;color:var(--muted);}
+  .panel p{margin:10px 0 0;line-height:1.62;font-size:1rem;color:#2a2a2a;}
+  .panel .lead{font-weight:600;color:var(--ink);}
+  .empty{color:var(--muted);font-style:italic;}
+  a{color:inherit;}
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:0.8rem;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Model 3N</h1>
+    <p class="sub">Radikalizace vzniká souběhem tří složek. Žádná z nich sama o sobě nestačí.</p>
+  </header>
+
+  <div class="diagram">
+    <svg viewBox="-18 -18 556 470" role="img" aria-label="Trojúhelník modelu 3N">
+      <!-- triangle -->
+      <polygon class="tri" points="260,44 476,392 44,392"></polygon>
+
+      <!-- center -->
+      <g class="center" data-key="all">
+        <text x="260" y="298">radikalizace</text>
+        <text x="260" y="318" font-size="13">= souběh všech tří</text>
+      </g>
+
+      <!-- Need (top) -->
+      <g class="node" data-key="need" tabindex="0">
+        <circle cx="260" cy="44" r="48"></circle>
+        <text x="260" y="40">Need</text>
+        <text x="260" y="59" class="cz">potřeba</text>
+      </g>
+
+      <!-- Narrative (bottom left) -->
+      <g class="node" data-key="narrative" tabindex="0">
+        <circle cx="44" cy="392" r="48"></circle>
+        <text x="44" y="388">Narrative</text>
+        <text x="44" y="407" class="cz">narativ</text>
+      </g>
+
+      <!-- Network (bottom right) -->
+      <g class="node" data-key="network" tabindex="0">
+        <circle cx="476" cy="392" r="48"></circle>
+        <text x="476" y="388">Network</text>
+        <text x="476" y="407" class="cz">síť</text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="hint">Klikni na některý z vrcholů (nebo na střed) pro vysvětlení.</p>
+
+  <div class="panel" id="panel">
+    <p class="empty">Klikni na <strong>Need</strong>, <strong>Narrative</strong> nebo <strong>Network</strong>&nbsp;…</p>
+  </div>
+
+  <footer>
+    Model 3N (Kruglanski a kol.) navazuje na Significance quest theory — univerzální potřebu být významný.
+  </footer>
+</div>
+
+<script>
+  const content = {
+    need:{
+      title:"Need",
+      tag:"potřeba — motivační složka",
+      html:'<p class="lead">Spouštěčem je to, že si člověk začne připadat bezvýznamný — nebo si to opakovaně potvrzuje.</p>'+
+           '<p>Například následkem ponížení, odmítnutí, selhání nebo křivdy. Člověk pak zoufale potřebuje obnovit pocit, že za něco stojí. Tahle potřeba samozřejmě není patologická — ale cesta k jejímu nasycení být může.</p>'
+    },
+    narrative:{
+      title:"Narrative",
+      tag:"narativ — ideologická složka",
+      html:'<p class="lead">Narativ je příběh, který nabídne vysvětlení.</p>'+
+           '<p>Například: „Za tvoje ponížení může…” nebo „Můžeš se zase stát významným, když…”. Narativ může legitimizovat násilí jako službu něčemu, co nás přesahuje. Bez validačního narativu zůstává frustrace jen frustrací — narativ jí dává směr a morální ospravedlnění.</p>'
+    },
+    network:{
+      title:"Network",
+      tag:"síť — sociální složka",
+      html:'<p class="lead">Jde o komunitu, která narativ nese, validuje a odměňuje.</p>'+
+           '<p>Mít v takové komunitě sociální status je komodita. Nejde jen o eskalační tlak — hlavně o silné vazby v úzké skupině stejně smýšlejících lidí. Navíc nabízí praktické know-how: jak něco konkrétně provést.</p>'
+    },
+    all:{
+      title:"Souběh všech tří",
+      tag:"proč jedna složka nestačí",
+      html:'<p class="lead">Jedna složka k radikalizaci nestačí.</p>'+
+           '<p>Osamělých nebo strádajících lidí je mnoho. Ale bez validačního narativu nebo bez sítě jsou „pouze” v depresi. Teprve když se potřeba, narativ i síť potkají, dostává frustrace směr, ospravedlnění a sociální oporu.</p>'
+    }
+  };
+
+  const panel = document.getElementById('panel');
+  const nodes = document.querySelectorAll('.node, .center');
+
+  function select(key, el){
+    nodes.forEach(n=>n.classList.remove('active'));
+    if(el.classList.contains('node')) el.classList.add('active');
+    const c = content[key];
+    panel.classList.remove('show');
+    // small delay for the transition to re-trigger
+    window.requestAnimationFrame(()=>{
+      panel.innerHTML =
+        '<h2>'+c.title+' <span class="tag">'+c.tag+'</span></h2>'+c.html;
+      window.requestAnimationFrame(()=>panel.classList.add('show'));
+    });
+  }
+
+  nodes.forEach(n=>{
+    n.addEventListener('click',()=>select(n.dataset.key,n));
+    n.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.dataset.key,n);}
+    });
+  });
+</script>
+</body>
+</html>

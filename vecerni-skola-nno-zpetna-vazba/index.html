@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zpětná vazba — Večerní AI škola pro NNO</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Darker+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+        
+        :root {
+            --primary: #DC5B5B;
+            --primary-light: #FADEDE;
+            --dark: #1A1A1A;
+            --grey-light: #FAFAFA;
+            --border-color: #1A1A1A;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Darker Grotesk', -apple-system, sans-serif;
+            font-size: 1.25rem;
+            line-height: 1.4;
+            color: var(--dark);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.1;
+        }
+        
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        
+        /* Navbar / Header Logo section */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px 20px;
+            background-color: var(--white);
+            border-bottom: 3px solid var(--border-color);
+        }
+        
+        .brand-logo {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+        
+        .brand-title-wrap {
+            text-align: left;
+        }
+        
+        .brand-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: var(--grey-light);
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 3px solid var(--border-color);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--dark);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+        
+        /* KPI Grid Dashboard */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: -30px;
+            margin-bottom: 50px;
+        }
+        
+        .kpi-card {
+            background-color: var(--white);
+            border: 3px solid var(--border-color);
+            box-shadow: 8px 8px 0px var(--border-color);
+            border-radius: 8px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+        
+        .kpi-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px var(--border-color);
+        }
+        
+        .kpi-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .kpi-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .kpi-desc {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        /* Section Heading Custom */
+        .section-heading {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 4px;
+            background-color: var(--primary);
+        }
+        
+        /* Interactive Pure CSS Bar Chart */
+        .chart-container {
+            background: var(--white);
+            border: 3px solid var(--border-color);
+            padding: 35px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            box-shadow: 6px 6px 0px var(--border-color);
+        }
+        
+        .chart-row {
+            margin-bottom: 25px;
+        }
+        
+        .chart-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .chart-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .bar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .bar {
+            height: 28px;
+            border-radius: 4px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+            transition: width 1s ease-in-out;
+        }
+        
+        .bar.utility {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .bar.clarity {
+            background-color: #E8A3A3;
+        }
+        
+        .bar-legend-text {
+            font-size: 0.95rem;
+            color: #555;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        
+        .chart-legend {
+            display: flex;
+            gap: 25px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #DDD;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        /* Table responsive layout */
+        .table-card {
+            background: var(--white);
+            border: 3px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 6px 6px 0px var(--border-color);
+            margin-bottom: 60px;
+        }
+        
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--dark);
+            color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            padding: 18px 20px;
+        }
+        
+        td {
+            padding: 16px 20px;
+            border-bottom: 2px solid #EEEEEE;
+            font-weight: 500;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:nth-child(even) td {
+            background-color: var(--grey-light);
+        }
+        
+        .badge {
+            display: inline-block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 1.05rem;
+        }
+        
+        /* Testimonials grid Masonry-like layout */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .quote-card {
+            background-color: var(--white);
+            border: 3px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 5px 5px 0px var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .quote-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .quote-text::before {
+            content: '“';
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            color: var(--primary);
+            position: absolute;
+            top: -35px;
+            left: -15px;
+            opacity: 0.25;
+        }
+        
+        .quote-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px dashed #E5E5E5;
+            padding-top: 15px;
+        }
+        
+        .quote-topic {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+        
+        .quote-rating {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 1px 8px;
+            border-radius: 4px;
+        }
+        
+        /* Footer styling */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 4px solid var(--primary);
+        }
+        
+        footer p {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        /* Responsive utilities */
+        @media (max-width: 768px) {
+            .brand-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .brand-title-wrap {
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .kpi-num {
+                font-size: 3.5rem;
+            }
+            .bar-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+            .bar {
+                width: 100% !important;
+            }
+            .chart-legend {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Brand Header Navigation Block -->
+    <div class="brand-header">
+        <img src="https://aidetem.cz/wp-content/uploads/2025/06/AI-detem-square_icon_1000.png" alt="AI dětem logo" class="brand-logo">
+        <div class="brand-title-wrap">
+            <div class="brand-subtitle">Inspirace & Výuka</div>
+            <h2>Večerní AI škola pro NNO</h2>
+        </div>
+    </div>
+
+    <!-- Hero Intro Section -->
+    <div class="hero">
+        <div class="container" style="padding: 0 24px;">
+            <h1>Výsledky zpětné vazby</h1>
+            <p>Podrobná analýza a shrnutí hodnocení účastníků ze všech pěti vzdělávacích modulů zaměřených na efektivní implementaci umělé inteligence v neziskovém sektoru.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- KPI Row Dashboard -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-num">54</div>
+                <div class="kpi-title">Dotazníků celkem</div>
+                <div class="kpi-desc">Celkový počet odevzdaných hodnocení od zástupců českých NNO.</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">5.59<span style="font-size: 2rem; color: #1A1A1A;">/6</span></div>
+                <div class="kpi-title">Průměrná užitečnost</div>
+                <div class="kpi-desc">Hodnocení přínosu získaných dovedností pro osobní i pracovní život.</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">5.19<span style="font-size: 2rem; color: #1A1A1A;">/6</span></div>
+                <div class="kpi-title">Jasnost & Srozumitelnost</div>
+                <div class="kpi-desc">Průměrná známka pro strukturu, tempo výkladu a pochopitelnost látky.</div>
+            </div>
+        </div>
+
+        <!-- Chart Section Visual Presentation -->
+        <h2 class="section-heading">Srovnání jednotlivých workshopů</h2>
+        <div class="chart-container">
+            <div class="chart-row">
+                <div class="chart-label">Tvorba webu pomocí vibe codingu (1x hodnocení)</div>
+                <div class="bar-group">
+                    <div class="bar-wrapper">
+                        <div class="bar utility" style="width: 100%;">6.00</div>
+                        <span class="bar-legend-text">Užitečnost</span>
+                    </div>
+                    <div class="bar-wrapper">
+                        <div class="bar clarity" style="width: 100%;">6.00</div>
+                        <span class="bar-legend-text">Srozumitelnost</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-label">AI pro psaní grantových žádostí (7x hodnocení)</div>
+                <div class="bar-group">
+                    <div class="bar-wrapper">
+                        <div class="bar utility" style="width: 100%;">6.00</div>
+                        <span class="bar-legend-text">Užitečnost</span>
+                    </div>
+                    <div class="bar-wrapper">
+                        <div class="bar clarity" style="width: 85.6%;">5.14</div>
+                        <span class="bar-legend-text">Srozumitelnost</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-label">AI v marketingu a PR (9x hodnocení)</div>
+                <div class="bar-group">
+                    <div class="bar-wrapper">
+                        <div class="bar utility" style="width: 98.1%;">5.89</div>
+                        <span class="bar-legend-text">Užitečnost</span>
+                    </div>
+                    <div class="bar-wrapper">
+                        <div class="bar clarity" style="width: 92.6%;">5.56</div>
+                        <span class="bar-legend-text">Srozumitelnost</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-label">AI pro strategické plánování (18x hodnocení)</div>
+                <div class="bar-group">
+                    <div class="bar-wrapper">
+                        <div class="bar utility" style="width: 93.5%;">5.61</div>
+                        <span class="bar-legend-text">Užitečnost</span>
+                    </div>
+                    <div class="bar-wrapper">
+                        <div class="bar clarity" style="width: 85.1%;">5.11</div>
+                        <span class="bar-legend-text">Srozumitelnost</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-label">AI pro mapování potřeb a vizualizaci dat (19x hodnocení)</div>
+                <div class="bar-group">
+                    <div class="bar-wrapper">
+                        <div class="bar utility" style="width: 87.7%;">5.26</div>
+                        <span class="bar-legend-text">Užitečnost</span>
+                    </div>
+                    <div class="bar-wrapper">
+                        <div class="bar clarity" style="width: 84.2%;">5.05</div>
+                        <span class="bar-legend-text">Srozumitelnost</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: var(--primary);"></div>
+                    <span>Užitečnost (přínos pro práci/život)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #E8A3A3;"></div>
+                    <span>Srozumitelnost a přehlednost výkladu</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Table Section -->
+        <h2 class="section-heading">Podrobné statistiky modulů</h2>
+        <div class="table-card">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Název vzdělávacího bloku</th>
+                            <th>Počet respondentů</th>
+                            <th>Průměrná užitečnost</th>
+                            <th>Průměrná srozumitelnost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tvorba webu pomocí vibe codingu</strong></td>
+                            <td><span class="badge">1x</span></td>
+                            <td><strong>6.00 / 6</strong></td>
+                            <td><strong>6.00 / 6</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI pro psaní grantových žádostí</strong></td>
+                            <td><span class="badge">7x</span></td>
+                            <td><strong>6.00 / 6</strong></td>
+                            <td><strong>5.14 / 6</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI v marketingu a PR</strong></td>
+                            <td><span class="badge">9x</span></td>
+                            <td><strong>5.89 / 6</strong></td>
+                            <td><strong>5.56 / 6</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI pro strategické plánování</strong></td>
+                            <td><span class="badge">18x</span></td>
+                            <td><strong>5.61 / 6</strong></td>
+                            <td><strong>5.11 / 6</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI pro mapování potřeb, sběr zpětné vazby a vizualizaci dat</strong></td>
+                            <td><span class="badge">19x</span></td>
+                            <td><strong>5.26 / 6</strong></td>
+                            <td><strong>5.05 / 6</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Testimonials / Positive Verbal Feedback Grid -->
+        <h2 class="section-heading">Výběr slovních zpětných vazeb od účastníků</h2>
+        <div class="quotes-grid">
+            <div class="quote-card">
+                <div class="quote-text">„Nestíhám sledovat sama, co vše se v AI děje, takže každé takovéhle vzatí za ruku a podpora prvních kroků je k nezaplacení. Nebát se delegovat práci AI :).“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Vibe coding</div>
+                    <div class="quote-rating">6/6</div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-text">„Canva překlad (OMG, díky!), pluginy, Nano Banana naprostá pecka, Napkin dechberoucí. Děkuju! Tohle bylo snad ze všeho nej, a to že mám pokaždé hlavu jak pátrací balon, kolik nového jste nám ukázala.“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Marketing & PR</div>
+                    <div class="quote-rating">6/5</div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-text">„Moc se mi to líbilo, příprava i vedení. Moc děkuji. Jste skvělá, Evo!“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Strategické plánování</div>
+                    <div class="quote-rating">6/6</div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-text">„Propojení s konektory / aplikacemi, vyvolání GPT, canvas — zas a znovu super, díky!“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Psaní grantů</div>
+                    <div class="quote-rating">6/6</div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-text">„Znalosti ohledně AI agenta (Gem). Rozuměl jsem, že také něco je a teoreticky jsem měl znalost jak asi funguje, ale nikdy jsem neměl čas si k tomu sednout a vyzkoušet.“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Strategické plánování</div>
+                    <div class="quote-rating">6/6</div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-text">„Kombinaci promptu a csv, dobrý tip s exportem do html — za mě super :), moc děkuju! ChatGPT by mohl spolupracovat :)!“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Mapování potřeb & Data</div>
+                    <div class="quote-rating">5/6</div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-text">„Vše ok, díky za lidský klidný přístup.“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Strategické plánování</div>
+                    <div class="quote-rating">6/5</div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-text">„Vizualizaci dat a potvrdilo mi to, že dovednost učit žáky rozumět HTML kódu je stále užitečná ;)“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Mapování potřeb & Data</div>
+                    <div class="quote-rating">6/6</div>
+                </div>
+            </div>
+            
+            <div class="quote-card">
+                <div class="quote-text">„Bylo to super, lidské, vlídné.“</div>
+                <div class="quote-meta">
+                    <div class="quote-topic">Mapování potřeb & Data</div>
+                    <div class="quote-rating">5/6</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer>
+        <p>© 2026 Večerní AI škola pro NNO • Inspirováno vizuálním stylem AI dětem</p>
+    </footer>
+
+</body>
+</html>

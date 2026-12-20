@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podíl škol s výskytem rizikového chování</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page:       #ffffff;
+    --surface:    #ffffff;
+    --ink:        #0b0b0b;
+    --ink-2:      #52514e;
+    --ink-muted:  #898781;
+    --grid:       #e1e0d9;
+    --axis:       #c3c2b7;
+    --border:     rgba(11,11,11,0.10);
+    --dot-old:    #86b6ef;
+    --dot-new:    #2a78d6;
+    --row-hover:  rgba(11,11,11,0.04);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .chart-root {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 12px 8px;
+    position: relative;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    color: var(--ink-2);
+  }
+  .legend .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .legend .kdot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--surface);
+    flex: none;
+  }
+
+  .dumbbell {
+    display: grid;
+    grid-template-columns: minmax(150px, 280px) 1fr;
+    row-gap: 0;
+  }
+  .axisrow { display: contents; }
+  .axisrow .ticks {
+    position: relative;
+    height: 20px;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .axisrow .ticks span {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 0;
+  }
+  .row {
+    display: contents;
+    cursor: default;
+  }
+  .row .rlabel {
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    padding: 9px 14px 9px 4px;
+    display: flex;
+    align-items: center;
+    line-height: 1.25;
+    border-radius: 6px 0 0 6px;
+  }
+  .row .track {
+    position: relative;
+    min-height: 40px;
+    border-radius: 0 6px 6px 0;
+  }
+  .row:hover .rlabel, .row:focus-visible .rlabel,
+  .row:hover .track,  .row:focus-visible .track,
+  .row.is-active .rlabel, .row.is-active .track {
+    background: var(--row-hover);
+  }
+  .row:focus-visible .track { outline: 2px solid var(--dot-new); outline-offset: -2px; }
+  .gline {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--grid);
+  }
+  .gline.zero { background: var(--axis); }
+  .connector {
+    position: absolute;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--dot-old);
+    border-radius: 1px;
+  }
+  .dot {
+    position: absolute;
+    top: 50%;
+    width: 10px; height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+  .dot.old { background: var(--dot-old); }
+  .dot.new { background: var(--dot-new); }
+  .val {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .val.flip { transform: translate(-100%, -50%); }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    padding: 8px 11px;
+    font-size: 0.78rem;
+    min-width: 170px;
+    z-index: 5;
+    display: none;
+  }
+  .tooltip .tt-title {
+    font-weight: 650;
+    margin-bottom: 4px;
+    max-width: 240px;
+  }
+  .tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 2px 0;
+  }
+  .tooltip .tt-yr { color: var(--ink-2); }
+  .tooltip .tt-val {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .tooltip .tt-val.na { font-weight: 400; color: var(--ink-muted); }
+
+  .note {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    margin: 10px 0 0 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="chart-root" id="card">
+  <div class="legend">
+    <span class="key"><span class="kdot" style="background: var(--dot-old)"></span>2020/2021</span>
+    <span class="key"><span class="kdot" style="background: var(--dot-new)"></span>2023/2024</span>
+  </div>
+  <div class="dumbbell" id="chart"></div>
+  <p class="note">* Jev je sledován až od školního roku 2023/2024.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var YEARS = ["2020/2021", "2021/2022", "2022/2023", "2023/2024"];
+  var DATA = [
+    { label: "Nevhodné chování (pošťuchování, posmívání bez znaků šikany)", v: [null, null, null, 82.8] },
+    { label: "Agrese, násilí vůči žákovi",                                  v: [20.7, 35.8, 41.0, 56.3] },
+    { label: "Záškoláctví",                                                 v: [42.1, 50.4, 49.2, 55.5] },
+    { label: "Kouření",                                                     v: [26.4, 41.1, 50.2, 51.3] },
+    { label: "Sebepoškozování",                                             v: [null, null, null, 48.7] },
+    { label: "Verbální agrese vůči učiteli",                                v: [25.3, 37.4, 40.5, 47.7] },
+    { label: "Poškozování majetku, vandalismus",                            v: [27.2, 39.1, 39.2, 43.5] },
+    { label: "Kyberšikana",                                                 v: [28.6, 33.8, 39.3, 40.5] },
+    { label: "Šikana",                                                      v: [28.4, 44.3, 44.5, 40.4] },
+    { label: "Nadměrné/problémové užívání technologií (internet, hry, mobil aj.)", v: [null, null, null, 36.5] },
+    { label: "Krádeže",                                                     v: [10.2, 23.3, 25.2, 27.6] },
+    { label: "Užívání návykových látek (mimo kouření)",                     v: [8.1, 22.8, 20.8, 15.6] },
+    { label: "Fyzická agrese vůči učiteli",                                 v: [2.7, 6.7, 6.5, 8.7] },
+    { label: "Jiné",                                                        v: [7.7, 17.1, 20.7, 22.8] }
+  ];
+
+  var MAX = 90;
+  var TICKS = [0, 20, 40, 60, 80];
+
+  function fmt(v) {
+    return v.toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+  function px(v) { return (v / MAX * 100) + "%"; }
+
+  var chart = document.getElementById("chart");
+  var card = document.getElementById("card");
+
+  var tip = document.createElement("div");
+  tip.className = "tooltip";
+  var tipTitle = document.createElement("div"); tipTitle.className = "tt-title";
+  tip.appendChild(tipTitle);
+  var tipRows = YEARS.map(function (y) {
+    var r = document.createElement("div"); r.className = "tt-row";
+    var yr = document.createElement("span"); yr.className = "tt-yr"; yr.textContent = y;
+    var val = document.createElement("span"); val.className = "tt-val";
+    r.appendChild(yr); r.appendChild(val);
+    tip.appendChild(r);
+    return val;
+  });
+  card.appendChild(tip);
+
+  var activeRow = null;
+  function showTip(item, rowEls, evt) {
+    if (activeRow && activeRow !== rowEls) activeRow.forEach(function (n) { n.classList.remove("is-active"); });
+    activeRow = rowEls;
+    tipTitle.textContent = item.label;
+    item.v.forEach(function (v, i) {
+      if (v == null) {
+        tipRows[i].textContent = "nesledováno";
+        tipRows[i].classList.add("na");
+      } else {
+        tipRows[i].textContent = fmt(v) + " %";
+        tipRows[i].classList.remove("na");
+      }
+    });
+    tip.style.display = "block";
+    var cr = card.getBoundingClientRect();
+    var x = evt ? evt.clientX - cr.left + 14 : cr.width / 2;
+    var y = evt ? evt.clientY - cr.top + 12 : 40;
+    if (x + tip.offsetWidth > cr.width - 8) x = x - tip.offsetWidth - 26;
+    if (y + tip.offsetHeight > cr.height - 4) y = y - tip.offsetHeight - 20;
+    tip.style.left = Math.max(6, x) + "px";
+    tip.style.top = Math.max(6, y) + "px";
+  }
+  function hideTip() {
+    tip.style.display = "none";
+    activeRow = null;
+  }
+
+  function build() {
+    chart.textContent = "";
+
+    var axis = document.createElement("div"); axis.className = "axisrow";
+    var sp = document.createElement("div"); sp.className = "spacer";
+    var ticks = document.createElement("div"); ticks.className = "ticks";
+    TICKS.forEach(function (t) {
+      var s = document.createElement("span");
+      s.style.left = px(t);
+      s.textContent = t + " %";
+      ticks.appendChild(s);
+    });
+    axis.appendChild(sp); axis.appendChild(ticks);
+    chart.appendChild(axis);
+
+    DATA.forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "row";
+      row.setAttribute("tabindex", "0");
+
+      var isNew = item.v[0] == null;
+      var lab = document.createElement("div"); lab.className = "rlabel";
+      lab.textContent = item.label + (isNew ? " *" : "");
+      row.appendChild(lab);
+
+      var track = document.createElement("div"); track.className = "track";
+      TICKS.forEach(function (t) {
+        var g = document.createElement("div");
+        g.className = "gline" + (t === 0 ? " zero" : "");
+        g.style.left = px(t);
+        track.appendChild(g);
+      });
+
+      var oldV = item.v[0], newV = item.v[3];
+      if (oldV != null) {
+        var conn = document.createElement("div"); conn.className = "connector";
+        var lo = Math.min(oldV, newV), hi = Math.max(oldV, newV);
+        conn.style.left = px(lo);
+        conn.style.width = (hi - lo) / MAX * 100 + "%";
+        track.appendChild(conn);
+        var dOld = document.createElement("div"); dOld.className = "dot old";
+        dOld.style.left = px(oldV);
+        track.appendChild(dOld);
+      }
+      var dNew = document.createElement("div"); dNew.className = "dot new";
+      dNew.style.left = px(newV);
+      track.appendChild(dNew);
+
+      var val = document.createElement("div"); val.className = "val";
+      val.textContent = fmt(newV);
+      if (newV / MAX > 0.86) {
+        val.classList.add("flip");
+        val.style.left = "calc(" + px(newV) + " - 11px)";
+      } else {
+        val.style.left = "calc(" + px(newV) + " + 11px)";
+      }
+      track.appendChild(val);
+
+      row.appendChild(track);
+      chart.appendChild(row);
+
+      var rowEls = [lab, track];
+      row.addEventListener("pointermove", function (e) {
+        rowEls.forEach(function (n) { n.classList.add("is-active"); });
+        showTip(item, rowEls, e);
+      });
+      row.addEventListener("pointerleave", function () {
+        rowEls.forEach(function (n) { n.classList.remove("is-active"); });
+        hideTip();
+      });
+      row.addEventListener("focus", function () {
+        rowEls.forEach(function (n) { n.classList.add("is-active"); });
+        var tr = track.getBoundingClientRect(), cr = card.getBoundingClientRect();
+        showTip(item, rowEls, { clientX: tr.left + tr.width / 2, clientY: tr.top + 8 });
+      });
+      row.addEventListener("blur", function () {
+        rowEls.forEach(function (n) { n.classList.remove("is-active"); });
+        hideTip();
+      });
+    });
+  }
+
+  build();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Akademie pro NNO - Výsledky a Sylabus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --jahodova: #DC5B5B;
+            --nebe: #B3CDD6;
+            --nebe-tma: #7DA4B2;
+            --nebe-svetlo: #E3F1F6;
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+
+        header {
+            width: 100%;
+            max-width: 1000px;
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 100px;
+            height: auto;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--jahodova);
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--nebe-tma);
+            font-size: 1.2rem;
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        .section-container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 40px 0 25px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid var(--jahodova);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--nebe-svetlo);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+        }
+
+        .grid-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 280px;
+            width: 100%;
+        }
+
+        /* Tabulka */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: var(--nebe-svetlo);
+            color: var(--nebe-tma);
+            text-align: left;
+            padding: 15px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--nebe-svetlo);
+            font-size: 0.95rem;
+        }
+
+        .percent-pill {
+            background: var(--nebe-svetlo);
+            color: var(--nebe-tma);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Sylabus */
+        .syllabus-item {
+            border-left: 5px solid var(--nebe);
+            padding-left: 25px;
+            margin-bottom: 45px;
+        }
+
+        .syllabus-item h3 {
+            font-size: 1.25rem;
+            color: var(--jahodova);
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        .prep-box {
+            background-color: var(--nebe-svetlo);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(125, 164, 178, 0.2);
+        }
+
+        .prep-box strong {
+            color: var(--nebe-tma);
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* CTA Button */
+        .cta-container {
+            text-align: center;
+            padding: 40px 0 80px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--jahodova);
+            color: white;
+            text-decoration: none;
+            padding: 20px 45px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(220, 91, 91, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(220, 91, 91, 0.4);
+            background-color: #c54a4a;
+        }
+
+        footer {
+            padding-bottom: 40px;
+            color: var(--nebe-tma);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .grid-charts { grid-template-columns: 1fr; }
+            .card { padding: 20px; }
+            .cta-button { width: 80%; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://aidetem.cz/wp-content/uploads/2025/06/AI-detem-square_icon_1000.png" alt="Logo AI dětem" class="logo">
+    <h1>AI akademie pro NNO</h1>
+    <p class="subtitle">Výsledky průzkumu zájmu a harmonogram kurzu</p>
+</header>
+
+<div class="section-container">
+    <h2>Zájem respondentů</h2>
+    <div class="grid-charts">
+        <div class="card">
+            <h3 style="font-size: 1rem; margin-bottom: 20px; color: var(--nebe-tma);">Zájem o moduly</h3>
+            <div class="chart-wrapper">
+                <canvas id="coursesChart"></canvas>
+            </div>
+        </div>
+        <div class="card">
+            <h3 style="font-size: 1rem; margin-bottom: 20px; color: var(--nebe-tma);">Preferované dny</h3>
+            <div class="chart-wrapper">
+                <canvas id="daysChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section-container">
+    <div class="card">
+        <h3 style="margin-top: 0; margin-bottom: 20px;">Detailní zájem o doplňková témata</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Téma / dovednost</th>
+                        <th style="text-align: center;">Hlasů</th>
+                        <th style="text-align: right;">Zájem</th>
+                    </tr>
+                </thead>
+                <tbody id="topicsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="section-container">
+    <h2>Sylabus Akademie</h2>
+    
+    <div class="card">
+        <div class="syllabus-item">
+            <h3>AI pro strategické plánování 24/02/26, 18—19.30</h3>
+            <p>Vytvoříme si AI asistenty pro strategické plánování vaší organizace. Vyzkoušíte si, jak vytvářet kvalitní instrukce pro AI asistenta včetně tvorby algoritmických postupů s podmínkami a jak připravovat data pro LLM (Markdown, tabulková data v CSV…). AI asistenty otestujeme a vyladíme do funkčního řešení pro další použití. Vyzkoušíme si také funkci Deep Research v ChatGPT nebo Google Gemini pro online rešerši českých i zahraničních zdrojů a nástroj NotebookLM pro tvorbu myšlenkové mapy na základě výstupů rešerše.</p>
+            <div class="prep-box">
+                <strong>Příprava na blok (povinné):</strong>
+                • Pokud nemáte, předplaťte si min. na měsíc jednu z následujících aplikací: ChatGPT, Google Gemini nebo MS Copilot.<br>
+                • Dejte si dohromady strategické dokumenty vaší organizace. Mohou to být výroční zprávy, desatero, hodnoty, mise nebo vize organizace. 
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <h3>AI pro mapování potřeb a vizualizaci dat, 17/03/26, 18—19.30</h3>
+            <p>Ukážeme si, jak přistupovat ke sběru dat při mapování reálných potřeb a sběr zpětné vazby pomocí Google formulářů a AI asistentů. Navážeme tvorbou fiktivních dat pomocí custom aplikace, která vznikla ve vibecodingové aplikaci Lovable. Data exportujeme ve formátu vhodných pro LLM a budeme je analyzovat a vizualizovat s využitím chatbotů (nejvhodnější je Google Gemini).</p>
+            <div class="prep-box">
+                <strong>Příprava na blok (povinné):</strong>
+                • Pokud nemáte, předplaťte si jednu z následujících aplikací: ChatGPT, Google Gemini nebo MS Copilot.<br>
+                • Budeme používat Google formuláře, případně jiný formulářový systém, který má možnost exportovat data do tabulky.
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <h3>AI pro psaní grantů a projektových žádostí, 07/04/26, 18—19.30</h3>
+            <p>Vyzkoušíme si propojení s cloudovým úložištěm, hluboké rešerše v interních i externích dokumentech a na webu. Vyzkoušíme si funkci Projekt v ChatGPT, který si společně nakonfigurujeme a projektovou žádost vytvoříme v Canvas (Pracovní ploše). V projektu vyvoláme již hotové AI asistenty, aby nám pomohli s psaním projektové žádosti. Hotovou žádost zvalidujeme v nástroji NotebookLM.</p>
+            <div class="prep-box">
+                <strong>Příprava na blok (povinné):</strong>
+                • Pokud nemáte, předplaťte si jednu z následujících aplikací: ChatGPT, Google Gemini nebo MS Copilot.<br>
+                • Budeme používat funkci Canvas v ChatGPT nebo Google Gemini.<br>
+                • Připravte si grantovou výzvu, kterou byste chtěli vypracovat.
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <h3>AI pro marketing a PR, 05/05/26, 18—19.30</h3>
+            <p>Využijeme aplikace NotebookLM a Napkin AI pro vizualizace dat a tvorbu infografik. Ukážeme si pokročilou editaci obrázků v chatovacích aplikacích. Vyzkoušíme si ultrarychlé vytváření a přepisování mediálních výstupů pomocí AI asistentů a nástroje NotebookLM a necháme je přečíst AI korektorovi češtiny. V aplikaci Canva pro neziskovky si projedeme nastavení značky, z prezentace vygenerujeme Insta posty a necháme je přeložit do jiného jazyka.</p>
+            <div class="prep-box">
+                <strong>Příprava na blok (povinné):</strong>
+                • Pokud nemáte, předplaťte si jednu z následujících aplikací: ChatGPT, Google Gemini nebo MS Copilot.<br>
+                • Budeme používat aplikaci Canva pro neziskovky, doporučujeme vám ji zřídit.<br>
+                • Připravte si otázky od novináře pro fiktivní rozhovor s vámi ohledně dopadu vaší organizace.
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <h3>Tvorba webu pomocí vibecodingu, 02/06/26, 18—19.30</h3>
+            <p>Vytvoříme si microsite pro kampaň organizace. Využijeme aplikaci Macaly (nebo jinou, vámi preferovanou). Řekneme si něco nové optimalizačním standardu LLMO a zkusíme si ho vytvořit pro existující stránky vaší organizace. Vytvoříme si AI asistenta, který vám pomůže s SEO optimalizací pro vyhledávače.</p>
+            <div class="prep-box">
+                <strong>Příprava na blok (povinné):</strong>
+                • Registrace v Macaly (zdarma).<br>
+                • Připravte si podklady pro již proběhlou (nebo plánovanou) kampaň vaší organizace.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cta-container">
+    <a href="https://forms.gle/256q5gu6cf5nYmUn9" target="_blank" class="cta-button">
+        Přihlásit se do akademie
+    </a>
+</div>
+
+<footer>© 2026 AI dětem</footer>
+
+<script>
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.color = '#636e72';
+
+    // Data
+    const coursesData = [
+        { name: 'AI v NNO (přehled)', count: 15 },
+        { name: 'Pokročilé rešerše', count: 15 },
+        { name: 'Data a vizualizace', count: 15 },
+        { name: 'Stavba AI asistentů', count: 13 },
+        { name: 'Vibecoding (začátečníci)', count: 11 },
+        { name: 'Vibecoding (pokročilí)', count: 7 }
+    ];
+
+    const daysData = [
+        { day: 'Úterý', count: 10 },
+        { day: 'Středa', count: 8 },
+        { day: 'Pondělí', count: 7 },
+        { day: 'Čtvrtek', count: 7 },
+        { day: 'Neděle', count: 3 }
+    ];
+
+    const topicsData = [
+        { name: 'Strategické plánování a scénáře', count: 13, pct: '86.7%' },
+        { name: 'Mapování potřeb a zpětná vazba', count: 13, pct: '86.7%' },
+        { name: 'Marketing a sociální sítě', count: 12, pct: '80.0%' },
+        { name: 'Psaní grantů a projektů', count: 11, pct: '73.3%' },
+        { name: 'Práce s komunitou a skupinami', count: 10, pct: '66.7%' },
+        { name: 'Fundraising a péče o dárce', count: 10, pct: '66.7%' },
+        { name: 'Ochrana dat a bezpečnost', count: 10, pct: '66.7%' },
+        { name: 'Reporting a evaluace dopadů', count: 9, pct: '60.0%' },
+        { name: 'AI jako osobní asistent vedení', count: 9, pct: '60.0%' },
+        { name: 'AI a etika v neziskovkách', count: 7, pct: '46.7%' }
+    ];
+
+    // Vložení do tabulky
+    const tableBody = document.getElementById('topicsTableBody');
+    topicsData.forEach(t => {
+        tableBody.innerHTML += `<tr>
+            <td>${t.name}</td>
+            <td style="text-align: center;">${t.count}</td>
+            <td style="text-align: right;"><span class="percent-pill">${t.pct}</span></td>
+        </tr>`;
+    });
+
+    // Grafy
+    new Chart(document.getElementById('coursesChart'), {
+        type: 'bar',
+        data: {
+            labels: coursesData.map(d => d.name),
+            datasets: [{ data: coursesData.map(d => d.count), backgroundColor: '#DC5B5B', borderRadius: 6, barThickness: 18 }]
+        },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: false }, scales: { x: { max: 15, grid: { display: false } } } }
+    });
+
+    new Chart(document.getElementById('daysChart'), {
+        type: 'bar',
+        data: {
+            labels: daysData.map(d => d.day),
+            datasets: [{ data: daysData.map(d => d.count), backgroundColor: '#7DA4B2', borderRadius: 6, barThickness: 25 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: false }, scales: { y: { max: 12, grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } } }
+    });
+</script>
+
+</body>
+</html>

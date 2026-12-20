@@ -75,6 +75,19 @@ Rozhodovací strom pro školy **„Kam se obracet a kdy“** — kam se obrátit
 
 Jeden soubor bez závislostí kromě Google Fonts; logo je vložené jako data URI. Vzhled AI dětem jako ostatní stránky (červený topbar a hero, Space Grotesk a Darker Grotesque), jen světlý motiv. Každá otázka je jedna karta: vlevo otázka, vpravo kontakt na podkladu v barvě naléhavosti — `--red` volejte hned, `--sky-dark` řešte bez odkladu, `--sky` podpora a konzultace.
 
+### Samostatné stránky
+
+Každá je jeden `index.html` ve vlastní složce, převzatý beze změn. Vlastní vzhled, ne sdílený design systém.
+
+| Složka | Obsah |
+|---|---|
+| `model-3n/` | Model 3N (Need, Narrative, Network) — interaktivní trojúhelník tří složek radikalizace |
+| `nasilna-kriminalita/` | Podíl násilné kriminality dětí a mladistvých 2015–2025 — spojnicový graf a tabulka podle věkových skupin |
+| `rizikove-chovani/` | Podíl škol s výskytem rizikového chování 2020/21 a 2023/24 — činkový graf |
+| `claude-projekty/` | Jak fungují Projekty v Claude — diagram vstupů, projektu a výstupů |
+| `vecerni-skola-nno-zpetna-vazba/` | Zpětná vazba z Večerní AI školy pro NNO — hodnocení pěti modulů a výběr citací |
+| `ai-akademie-nno/` | AI akademie pro NNO — výsledky průzkumu zájmu a sylabus (grafy přes Chart.js z CDN) |
+
 ### `lektori-sk/`
 
 | Soubor | Obsah |
